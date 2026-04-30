@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingrid L-Rua — Thérapeute-Psychopédagogue Holistique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ivory: #FAF7F0;
+  --ivory-deep: #F0EBE0;
+  --ivory-deeper: #E8DFCC;
+  --black: #1A1A1A;
+  --gold: #C9A84C;
+  --gold-light: #E2C97E;
+  --gold-dark: #9A7B30;
+  --white: #FFFFFF;
+  --text-soft: #3D3229;
+  --shadow-gold: rgba(201,168,76,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { overflow-x:hidden; scroll-behavior:smooth; }
+
+body {
+  background: var(--ivory);
+  color: var(--black);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 55% 35% at 10% 15%, rgba(201,168,76,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 45% at 90% 85%, rgba(201,168,76,.06) 0%, transparent 70%);
+  pointer-events:none; z-index:0;
+}
+
+.mandala-bg {
+  position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:min(90vw,700px); height:min(90vw,700px);
+  opacity:.03; pointer-events:none; z-index:0;
+}
+
+/* ── WRAPPER ── */
+.page {
+  position:relative; z-index:1;
+  width:100%; max-width:480px;
+  margin:0 auto;
+  padding:0 0 60px;
+}
+
+/* ── PROFILE HEADER ── */
+.profile-header {
+  background: var(--black);
+  padding: 40px 24px 32px;
+  text-align:center;
+  position:relative;
+}
+
+.profile-header::after {
+  content:'';
+  position:absolute; bottom:-1px; left:0; right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.avatar-ring {
+  position:relative; display:inline-block;
+  margin-bottom:16px;
+}
+
+.avatar-ring::before {
+  content:'';
+  position:absolute; inset:-4px;
+  border-radius:50%;
+  background: conic-gradient(var(--gold-dark), var(--gold-light), var(--gold), var(--gold-dark));
+  z-index:0;
+}
+
+.profile-avatar {
+  width:96px; height:96px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid var(--black);
+  display:block;
+  position:relative; z-index:1;
+}
+
+.profile-avatar-initials {
+  width:96px; height:96px;
+  border-radius:50%;
+  background:#2A2A2A;
+  border:3px solid var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px; color:var(--gold);
+  position:relative; z-index:1;
+}
+
+.profile-name {
+  font-family:'Cinzel', serif;
+  font-size:22px; font-weight:600;
+  color:var(--ivory);
+  letter-spacing:.06em;
+  margin-bottom:5px;
+}
+
+.profile-job {
+  font-size:9.5px; font-weight:500;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+
+.profile-bio {
+  font-size:12.5px; font-weight:300;
+  color:#B0A090;
+  line-height:1.75;
+  max-width:320px;
+  margin:0 auto;
+}
+
+/* ── MESSAGE DU JOUR ── */
+.msg-du-jour {
+  margin:20px 16px 0;
+  background:var(--white);
+  border:1px solid var(--gold-light);
+  border-radius:10px;
+  padding:18px 20px;
+}
+
+.msg-label {
+  font-size:9px; font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:9px;
+}
+
+.msg-text {
+  font-family:'Cormorant Garamond', serif;
+  font-size:16px; font-style:italic;
+  color:var(--text-soft);
+  line-height:1.75;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family:'Cinzel', serif;
+  font-size:10px; font-weight:600;
+  color:var(--gold-dark);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-align:center;
+  padding:24px 16px 12px;
+  display:flex; align-items:center; gap:10px;
+}
+
+.section-title::before, .section-title::after {
+  content:''; flex:1; height:1px;
+  background:var(--gold-light); opacity:0.5;
+}
+
+/* ── SERVICES GRID ── */
+.services-section { padding:0 16px; }
+
+.services-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.service-card {
+  background:var(--white);
+  border:1px solid var(--ivory-deeper);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:all .25s ease;
+  position:relative;
+}
+
+.service-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px var(--shadow-gold);
+}
+
+.service-img-wrap {
+  width:100%; aspect-ratio:1;
+  background:var(--ivory-deep);
+  position:relative; overflow:hidden;
+}
+
+.service-img-wrap img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+
+.service-card:hover .service-img-wrap img { transform:scale(1.04); }
+
+.service-img-placeholder {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:30px; color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+}
+
+.service-order-overlay {
+  position:absolute; inset:0;
+  background:rgba(26,26,26,0.78);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .25s;
+}
+
+.service-card:hover .service-order-overlay { opacity:1; }
+
+.service-order-btn {
+  background:var(--gold);
+  color:var(--black);
+  border:none;
+  padding:9px 16px;
+  font-family:'Cinzel',serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:3px;
+}
+
+.service-info { padding:11px 12px 13px; }
+
+.service-name {
+  font-size:11.5px; font-weight:500;
+  color:var(--black);
+  margin-bottom:5px;
+  line-height:1.4;
+}
+
+.service-price {
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px; font-weight:600;
+  color:var(--gold-dark);
+  letter-spacing:.3px;
+}
+
+/* ── AVIS ── */
+.avis-section { padding:0 16px; }
+
+.avis-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.avis-card {
+  background:var(--white);
+  border:1px solid var(--ivory-deeper);
+  border-radius:10px;
+  padding:18px 14px;
+  text-align:center;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .25s;
+  display:block;
+}
+
+.avis-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px var(--shadow-gold);
+  background:var(--black);
+}
+
+.avis-card:hover .avis-name { color:var(--ivory); }
+.avis-card:hover .avis-sub { color:#888; }
+
+.avis-icon { font-size:26px; margin-bottom:8px; }
+.avis-stars { color:#F4B942; font-size:14px; letter-spacing:2px; margin-bottom:6px; }
+.avis-name { font-family:'Cinzel',serif; font-size:11px; font-weight:600; color:var(--black); letter-spacing:.5px; transition:color .2s; }
+.avis-sub { font-size:10px; color:#999; margin-top:4px; transition:color .2s; }
+
+/* ── ORACLE SECTION ── */
+.oracle-section { padding:0 16px; }
+
+.oracle-card {
+  background:linear-gradient(160deg, #FDFAF3 0%, #F5EDD8 100%);
+  border:1px solid var(--ivory-deeper);
+  border-radius:10px;
+  padding:28px 22px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 2px 30px rgba(0,0,0,.04), inset 0 0 0 1px rgba(201,168,76,.1);
+}
+
+.oracle-card .c-tl, .oracle-card .c-tr, .oracle-card .c-bl, .oracle-card .c-br {
+  position:absolute; width:18px; height:18px;
+  border-color:var(--gold-light); border-style:solid; opacity:.6; pointer-events:none;
+}
+.oracle-card .c-tl { top:8px; left:8px; border-width:1px 0 0 1px; }
+.oracle-card .c-tr { top:8px; right:8px; border-width:1px 1px 0 0; }
+.oracle-card .c-bl { bottom:8px; left:8px; border-width:0 0 1px 1px; }
+.oracle-card .c-br { bottom:8px; right:8px; border-width:0 1px 1px 0; }
+
+.oracle-title {
+  font-family:'Cinzel',serif;
+  font-size:13px; font-weight:600;
+  color:var(--black);
+  letter-spacing:.12em;
+  text-align:center;
+  margin-bottom:4px;
+}
+
+.oracle-subtitle {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:14px; color:var(--gold-dark);
+  text-align:center;
+  margin-bottom:20px;
+  letter-spacing:.05em;
+}
+
+.oracle-form { display:flex; flex-direction:column; gap:12px; }
+
+.o-label {
+  display:block; font-size:9px;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold-dark); margin-bottom:5px;
+}
+
+.o-input {
+  width:100%;
+  background:rgba(255,255,255,.8);
+  border:1px solid var(--ivory-deeper);
+  border-bottom:1px solid var(--gold-light);
+  border-radius:2px;
+  padding:9px 12px;
+  font-family:'Raleway',sans-serif;
+  font-size:13px; font-weight:300;
+  color:var(--black); outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+
+.o-input:focus {
+  border-color:var(--gold);
+  box-shadow:0 3px 12px var(--shadow-gold);
+  background:rgba(255,255,255,.98);
+}
+
+.o-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+.oracle-btn {
+  width:100%; margin-top:6px;
+  background:linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+  color:var(--ivory);
+  border:none; padding:13px;
+  font-family:'Cinzel',serif;
+  font-size:10.5px; letter-spacing:.2em;
+  text-transform:uppercase; cursor:pointer;
+  border-radius:2px;
+  transition:opacity .2s, transform .15s, box-shadow .2s;
+  box-shadow:0 4px 20px rgba(154,123,48,.28);
+}
+
+.oracle-btn:hover { opacity:.9; transform:translateY(-1px); box-shadow:0 7px 26px rgba(154,123,48,.38); }
+
+.oracle-loading { display:none; text-align:center; padding:32px 0; }
+.oracle-spinner {
+  width:36px; height:36px;
+  border:1.5px solid var(--ivory-deeper);
+  border-top-color:var(--gold);
+  border-radius:50%; margin:0 auto 14px;
+  animation:spin 1.2s linear infinite;
+}
+.oracle-loading p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:var(--gold-dark); }
+
+.oracle-result { display:none; }
+
+.oracle-result-header { text-align:center; margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid var(--ivory-deeper); position:relative; }
+.oracle-result-header::after { content:'✦'; position:absolute; bottom:-9px; left:50%; transform:translateX(-50%); background:#F8F2E3; padding:0 6px; color:var(--gold); font-size:9px; }
+.oracle-greeting { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:300; font-style:italic; color:var(--black); margin-bottom:4px; }
+.oracle-date { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+
+.oracle-msg-section { padding:14px 16px; background:rgba(255,255,255,.5); border-left:2px solid var(--gold-light); margin-bottom:12px; border-radius:0 4px 4px 0; }
+.oracle-msg-label { font-family:'Cinzel',serif; font-size:8.5px; letter-spacing:.2em; color:var(--gold-dark); text-transform:uppercase; margin-bottom:7px; }
+.oracle-msg-text { font-family:'Cormorant Garamond',serif; font-size:15px; line-height:1.8; color:var(--text-soft); }
+
+.oracle-mantra { margin-top:18px; text-align:center; padding:18px 20px; background:linear-gradient(160deg,rgba(201,168,76,.07),rgba(201,168,76,.02)); border:1px solid rgba(201,168,76,.2); border-radius:4px; position:relative; }
+.oracle-mantra::before { content:'❝'; font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--gold-light); position:absolute; top:2px; left:10px; line-height:1; }
+.oracle-mantra-text { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; color:var(--gold-dark); line-height:1.6; }
+.oracle-mantra-label { display:block; margin-top:7px; font-size:8.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+
+.oracle-reset {
+  width:100%; margin-top:18px;
+  background:transparent; border:1px solid var(--gold-light);
+  color:var(--gold-dark); padding:10px;
+  font-family:'Cinzel',serif; font-size:9.5px;
+  letter-spacing:.2em; text-transform:uppercase;
+  cursor:pointer; transition:background .2s, color .2s; border-radius:2px;
+}
+.oracle-reset:hover { background:var(--gold-light); color:var(--ivory); }
+.oracle-error { display:none; text-align:center; padding:10px; color:#8B4444; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; background:rgba(139,68,68,.05); border:1px solid rgba(139,68,68,.12); margin-top:10px; border-radius:3px; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(26,26,26,.75);
+  display:flex; align-items:center; justify-content:center;
+  z-index:999; opacity:0; pointer-events:none; transition:opacity .25s;
+  padding:20px;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal-box {
+  background:var(--ivory);
+  border:1px solid var(--gold);
+  border-radius:12px; padding:30px 24px;
+  max-width:340px; width:100%;
+  text-align:center; position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  animation:fadeUp .3s ease both;
+}
+.modal-close { position:absolute; top:14px; right:16px; background:transparent; border:none; font-size:18px; cursor:pointer; color:#999; }
+.modal-tag { display:inline-block; background:var(--gold); color:var(--black); font-family:'Cinzel',serif; font-size:8px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:4px 10px; border-radius:2px; margin-bottom:12px; }
+.modal-name { font-family:'Cinzel',serif; font-size:18px; color:var(--black); margin-bottom:8px; letter-spacing:.05em; }
+.modal-price { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; color:var(--gold-dark); margin-bottom:12px; }
+.modal-desc { font-size:12px; color:#666; margin-bottom:22px; line-height:1.7; }
+.modal-cta {
+  display:block; width:100%;
+  background:var(--black); color:var(--gold);
+  border:none; padding:14px;
+  font-family:'Cinzel',serif; font-size:11px;
+  font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; cursor:pointer;
+  border-radius:4px; text-decoration:none;
+  margin-bottom:10px; transition:opacity .2s;
+}
+.modal-cta:hover { opacity:.85; }
+.modal-cancel { background:transparent; border:none; font-size:11px; color:#999; cursor:pointer; padding:4px; }
+
+/* ── FOOTER ── */
+.page-footer { text-align:center; padding:30px 0 10px; font-size:9px; letter-spacing:3px; color:var(--gold); opacity:.4; text-transform:uppercase; font-family:'Cinzel',serif; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes expandLine { from{width:0} to{width:90px} }
+
+.animate-in { animation:fadeUp .6s ease both; }
+
+@media(max-width:400px){
+  .services-grid { grid-template-columns:1fr 1fr; gap:8px; }
+  .avis-row { grid-template-columns:1fr 1fr; gap:8px; }
+  .o-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mandala background -->
+<svg class="mandala-bg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <circle cx="250" cy="250" r="238" stroke="#C9A84C" stroke-width=".6"/>
+  <circle cx="250" cy="250" r="195" stroke="#C9A84C" stroke-width=".4"/>
+  <circle cx="250" cy="250" r="155" stroke="#C9A84C" stroke-width=".6"/>
+  <circle cx="250" cy="250" r="115" stroke="#C9A84C" stroke-width=".4"/>
+  <circle cx="250" cy="250" r="78" stroke="#C9A84C" stroke-width=".6"/>
+  <circle cx="250" cy="250" r="40" stroke="#C9A84C" stroke-width=".4"/>
+  <g stroke="#C9A84C" stroke-width=".35">
+    <line x1="250" y1="12" x2="250" y2="488"/><line x1="12" y1="250" x2="488" y2="250"/>
+    <line x1="82" y1="82" x2="418" y2="418"/><line x1="418" y1="82" x2="82" y2="418"/>
+    <line x1="250" y1="12" x2="488" y2="250"/><line x1="488" y1="250" x2="250" y2="488"/>
+    <line x1="250" y1="488" x2="12" y2="250"/><line x1="12" y1="250" x2="250" y2="12"/>
+    <line x1="166" y1="18" x2="334" y2="482"/><line x1="334" y1="18" x2="166" y2="482"/>
+    <line x1="18" y1="166" x2="482" y2="334"/><line x1="18" y1="334" x2="482" y2="166"/>
+  </g>
+  <ellipse cx="250" cy="175" rx="26" ry="20" stroke="#C9A84C" stroke-width=".8"/>
+  <ellipse cx="250" cy="250" rx="20" ry="26" stroke="#C9A84C" stroke-width=".8"/>
+  <ellipse cx="250" cy="325" rx="26" ry="20" stroke="#C9A84C" stroke-width=".8"/>
+</svg>
+
+<div class="page">
+
+  <!-- PROFILE -->
+  <div class="profile-header animate-in">
+    <div class="avatar-ring">
+      <img class="profile-avatar"
+        src="https://scontent.cdninstagram.com/v/t51.82787-19/654591606_18425382532139655_724850267677485695_n.jpg?stp=dst-jpg_s206x206_tt6&_nc_cat=103&ccb=7-5&_nc_sid=bf7eb4&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMyIn0%3D&_nc_ohc=oXW2cFXNbFEQ7kNvwEFhRir&_nc_oc=Adr9ig7675VJeB8l11goBcIoi_hn73XQMCIDw_IMQk0_2FKDLXndVlK_aaYja5a2x9tuBrJp0weY4y115bUcXhRA&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=fZZ81BlvZxgfBxulrXxAhQ&oh=00_Af1mzPboIsBSdt22-p_dyY4A8DLks_fhrQ-yfr8hqSo9OQ&oe=69F9A0E6"
+        alt="Ingrid L-Rua"
+        onerror="this.outerHTML='<div class=\'profile-avatar-initials\'>IL</div>'">
+    </div>
+    <div class="profile-name">Ingrid L-Rua</div>
+    <div class="profile-job">Thérapeute-Psychopédagogue Holistique</div>
+    <div class="profile-bio">✨ J'accompagne les femmes issues de familles dysfonctionnelles en rupture maternelle, qui comprennent leurs schémas mais continuent de les répéter. Je travaille là où la tête n'atteint pas.<br><br>Coaching · Programmes · Produits exclusifs personnalisés</div>
+  </div>
+
+  <!-- MESSAGE DU JOUR -->
+  <div class="msg-du-jour animate-in">
+    <div class="msg-label">✦ Message du jour</div>
+    <div class="msg-text" id="messageDuJour">Chargement du message…</div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="section-title">Mes services</div>
+  <div class="services-section">
+    <div class="services-grid">
+
+      <!-- Service 1 -->
+      <div class="service-card" onclick="openModal(0)">
+        <div class="service-img-wrap">
+          <img src="https://d1wqzb5bdbcre6.cloudfront.net/edad0e50de3d9d92ce0db937f9a495a6d76475f743238cc2abb045d2797f9987/68747470733a2f2f66696c65732e7374726970652e636f6d2f6c696e6b732f4d44423859574e6a644638785331644f52484e47624456555a6c6c694e48687366475a7358327870646d566655484a306454464551334a79566b74795545566a6544646157464a56544456533030527a424c73474478/6d65726368616e745f69643d616363745f314b574e4473466c355466596234786c26636c69656e743d4d414e414745"
+               alt="Guide Fête des Mères"
+               onerror="this.parentNode.innerHTML='<div class=\'service-img-placeholder\'>✦</div>'">
+          <div class="service-order-overlay"><button class="service-order-btn">Réserver</button></div>
+        </div>
+        <div class="service-info">
+          <div class="service-name">Guide Fête des Mères</div>
+          <div class="service-price">77€</div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card" onclick="openModal(1)">
+        <div class="service-img-wrap">
+          <img src="https://stripe-camo.global.ssl.fastly.net/945c163cb4f8082aa09ad9895b1f049e11ac5386fbc8eaf27072227b8e07e5a8/68747470733a2f2f66696c65732e7374726970652e636f6d2f6c696e6b732f4d44423859574e6a644638785331644f52484e47624456555a6c6c694e48687366475a7358327870646d5666566e644e4f555276636c4658636d7046596c4e7a5a6e553461325a47536d4a4e30304c45466d6a635a6d2f6d65726368616e745f69643d616363745f314b574e4473466c355466596234786c26636c69656e743d4d414e414745"
+               alt="Guide Mirabilia"
+               onerror="this.parentNode.innerHTML='<div class=\'service-img-placeholder\'>✦</div>'">
+          <div class="service-order-overlay"><button class="service-order-btn">Réserver</button></div>
+        </div>
+        <div class="service-info">
+          <div class="service-name">Guide Mirabilia</div>
+          <div class="service-price">347€</div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card" onclick="openModal(2)">
+        <div class="service-img-wrap">
+          <img src="https://stripe-camo.global.ssl.fastly.net/57dfd1d67cd35cd43b080aaf56829b48071151f724be640be54a631d955028c6/68747470733a2f2f66696c65732e7374726970652e636f6d2f6c696e6b732f4d44423859574e6a644638785331644f52484e47624456555a6c6c694e48687366475a7358327870646d5666566a64325348686d6565314a625246306f334c6d7053576c563959574a525655747762323469644751354d574e574e6d597a64305a465a465879777759334e53575842355931565156576c574e336377/6d65726368616e745f69643d616363745f314b574e4473466c355466596234786c26636c69656e743d4d414e414745"
+               alt="Accompagnement Premium"
+               onerror="this.parentNode.innerHTML='<div class=\'service-img-placeholder\'>✦</div>'">
+          <div class="service-order-overlay"><button class="service-order-btn">Réserver</button></div>
+        </div>
+        <div class="service-info">
+          <div class="service-name">Accompagnement Premium</div>
+          <div class="service-price">6×179€</div>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card" onclick="openModal(3)">
+        <div class="service-img-wrap">
+          <div class="service-img-placeholder">✦</div>
+          <div class="service-order-overlay"><button class="service-order-btn">Réserver</button></div>
+        </div>
+        <div class="service-info">
+          <div class="service-name">Ma Permission d'être</div>
+          <div class="service-price">147€</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AVIS -->
+  <div class="section-title">Avis clients</div>
+  <div class="avis-section">
+    <div class="avis-row">
+      <a class="avis-card"
+         href="https://www.google.com/maps/place//data=!4m3!3m2!1s0x47fdbd6f0f7508ed:0x144fff65c7cf86c8!12e1?source=g.page.m.nr._&laa=nmx-review-solicitation-recommendation-card"
+         target="_blank">
+        <div class="avis-icon">🔵</div>
+        <div class="avis-stars">★★★★★</div>
+        <div class="avis-name">Google</div>
+        <div class="avis-sub">4,9 · 54 avis</div>
+      </a>
+      <a class="avis-card"
+         href="https://www.resalib.fr/praticien/35747-ingrid-therapeute-psychopedagogue-therapeute-plouarzel#reviews"
+         target="_blank">
+        <div class="avis-icon">🟢</div>
+        <div class="avis-stars">★★★★★</div>
+        <div class="avis-name">Resalib</div>
+        <div class="avis-sub">5,0 · 44 avis</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ORACLE HUMAN DESIGN -->
+  <div class="section-title">Oracle Human Design</div>
+  <div class="oracle-section">
+    <div class="oracle-card">
+      <span class="c-tl"></span><span class="c-tr"></span>
+      <span class="c-bl"></span><span class="c-br"></span>
+
+      <div class="oracle-title">Oracle Human Design</div>
+      <div class="oracle-subtitle">Message du Jour Personnalisé</div>
+
+      <div id="oracleForm">
+        <div class="oracle-form">
+          <div>
+            <label class="o-label">Votre prénom</label>
+            <input class="o-input" type="text" id="oName" placeholder="Marie…">
+          </div>
+          <div class="o-row">
+            <div>
+              <label class="o-label">Date de naissance</label>
+              <input class="o-input" type="date" id="oBdate">
+            </div>
+            <div>
+              <label class="o-label">Heure de naissance</label>
+              <input class="o-input" type="time" id="oBtime">
+            </div>
+          </div>
+          <div class="o-row">
+            <div>
+              <label class="o-label">Ville de naissance</label>
+              <input class="o-input" type="text" id="oCity" placeholder="Paris…">
+            </div>
+            <div>
+              <label class="o-label">Pays</label>
+              <input class="o-input" type="text" id="oCountry" placeholder="France…">
+            </div>
+          </div>
+          <button class="oracle-btn" onclick="generateOracle()">✦ &nbsp;Révéler mon message</button>
+          <div class="oracle-error" id="oError"></div>
+        </div>
+      </div>
+
+      <div class="oracle-loading" id="oLoading">
+        <div class="oracle-spinner"></div>
+        <p>Les astres alignent votre message…</p>
+      </div>
+
+      <div class="oracle-result" id="oResult">
+        <div class="oracle-result-header">
+          <div class="oracle-greeting" id="oGreeting"></div>
+          <div class="oracle-date" id="oDate"></div>
+        </div>
+        <div id="oSections"></div>
+        <div class="oracle-mantra">
+          <p class="oracle-mantra-text" id="oMantra"></p>
+          <span class="oracle-mantra-label">Votre mantra du jour</span>
+        </div>
+        <button class="oracle-reset" onclick="resetOracle()">← Revenir au formulaire</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="page-footer">✦ Ingrid L-Rua ✦</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-tag">Réserver</div>
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-price" id="mPrice"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <a href="#" id="mCta" class="modal-cta" target="_blank">Réserver maintenant</a>
+    <button class="modal-cancel" onclick="closeModal()">Annuler</button>
+  </div>
+</div>
+
+<script>
+// ── Services data ──────────────────────────────────────────────────────────
+const services = [
+  {
+    name: "Guide spécial Fête des Mères",
+    price: "77€",
+    desc: "Guide Mirabilia · Fête des Mères — Personnalisé à partir de ta date, heure et lieu de naissance. Livré en PDF en 5 jours ouvrables. ✦ Places limitées.",
+    url: "https://buy.stripe.com/00w3cva1V3Y7cYRb9GfEk1N"
+  },
+  {
+    name: "Guide Mirabilia Nouvelle Génération",
+    price: "347€",
+    desc: "Tu peux expliquer tes mécanismes de défense mieux que la plupart des thérapeutes. Et pourtant, tu te retrouves encore là. Ce guide numérique (~100 pages PDF) est ton propre mode d'emploi. Livré sous 10 jours ouvrables.",
+    url: "https://ingrid-l-rua.jimdosite.com/guide-mirabilia/"
+  },
+  {
+    name: "Mirabilia Accompagnement Premium",
+    price: "6×179€ ou 1000€",
+    desc: "Accompagnement personnalisé sur 12 semaines. 6 séances obligatoires + visio mensuelle. Je t'accompagne à chaque palier.",
+    url: "https://buy.stripe.com/8x26oH2zt1PZ9MFa5CfEk1J"
+  },
+  {
+    name: "Ma Permission d'être",
+    price: "147€",
+    desc: "Une lecture douce & profonde de ton Human Design. Comprends ton système nerveux, identifie où la pression intérieure se crée, reconnais les manifestations concrètes dans ta vie. Format PDF, livré sous 8 jours ouvrables.",
+    url: "https://ingrid-l-rua.jimdosite.com/ma-promesse-interieure/"
+  }
+];
+
+function openModal(i) {
+  const s = services[i];
+  document.getElementById('mName').textContent = s.name;
+  document.getElementById('mPrice').textContent = s.price;
+  document.getElementById('mDesc').textContent = s.desc;
+  document.getElementById('mCta').href = s.url;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if(e.target===document.getElementById('modal')) closeModal(); });
+
+// ── Message du jour (static, updated daily) ───────────────────────────────
+const messages = [
+  "Chaque pas que tu fais aujourd'hui est une déclaration silencieuse à toi-même : je mérite d'avancer. Fais confiance à ce mouvement intérieur.",
+  "Les schémas que tu identifies sont déjà à moitié dénoués. Aujourd'hui, observe sans te juger — la conscience est déjà une guérison.",
+  "Tu n'as pas à tout comprendre pour avancer. Ton corps sait. Fais-lui confiance aujourd'hui.",
+  "La rupture avec ce qui ne te nourrit plus est un acte d'amour envers toi-même. Tu en as le droit.",
+  "Ce que tu portes ne t'appartient pas entièrement. Aujourd'hui, pose ce qui n'est pas à toi.",
+  "Ta sensibilité n'est pas une faiblesse — c'est ton intelligence la plus profonde.",
+  "Là où la tête n'atteint pas, le cœur trouve son chemin. Laisse-le faire.",
+];
+const idx = new Date().getDay();
+document.getElementById('messageDuJour').textContent = messages[idx];
+
+// ── Oracle Human Design ───────────────────────────────────────────────────
+function fmtDateFr(d) {
+  const J = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  const M = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  return `${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+async function generateOracle() {
+  const name    = document.getElementById('oName').value.trim();
+  const bdate   = document.getElementById('oBdate').value;
+  const btime   = document.getElementById('oBtime').value;
+  const city    = document.getElementById('oCity').value.trim();
+  const country = document.getElementById('oCountry').value.trim();
+  const errDiv  = document.getElementById('oError');
+  errDiv.style.display = 'none';
+
+  if (!name || !bdate || !btime || !city || !country) {
+    errDiv.textContent = 'Veuillez remplir tous les champs pour recevoir votre message.';
+    errDiv.style.display = 'block';
+    return;
+  }
+
+  document.getElementById('oracleForm').style.display = 'none';
+  document.getElementById('oLoading').style.display = 'block';
+  document.getElementById('oResult').style.display = 'none';
+
+  const today = new Date();
+  const prompt = `Tu es un expert certifié en Human Design et en astrologie évolutive.
+À partir de ces données :
+- Prénom : ${name}
+- Date de naissance : ${bdate}
+- Heure de naissance : ${btime}
+- Lieu de naissance : ${city}, ${country}
+- Date du jour : ${fmtDateFr(today)}
+
+Calcule mentalement le profil Human Design complet de cette personne (type, profil, autorité, stratégie) ainsi que l'énergie cosmique du jour.
+Tu utiliseras ces informations pour personnaliser les messages, MAIS tu ne les mentionneras JAMAIS explicitement.
+
+RÈGLES ABSOLUES :
+• Ne jamais citer un nom de type Human Design.
+• Ne jamais citer un nom ou numéro de porte HD.
+• Ne jamais citer un nom ou numéro de profil HD.
+• Ne jamais citer de planètes, signes astrologiques ou termes techniques.
+• Les messages doivent être poétiques, chaleureux et totalement personnalisés.
+
+Génère un JSON valide avec exactement ces 4 clés :
+{
+  "message_du_jour": "4 à 5 phrases. Commence par le prénom.",
+  "energie_du_jour": "3 phrases poétiques sur l'énergie du jour.",
+  "conseil": "3 phrases de conseil pratique et spirituel pour ${name}.",
+  "mantra": "Une seule phrase courte et puissante à la première personne."
+}
+Réponds UNIQUEMENT avec le JSON brut.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 900,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw  = (data.content?.[0]?.text || "").trim();
+    const clean = raw.replace(/^```json\s*/i,"").replace(/^```\s*/i,"").replace(/```\s*$/,"").trim();
+    const json  = JSON.parse(clean);
+    showOracle(name, json, today);
+  } catch(e) {
+    showOracle(name, {
+      message_du_jour: `${name}, ce jour vous appartient pleinement. Faites confiance à ce que vous ressentez au plus profond de vous — votre intuition est votre plus précieuse boussole.`,
+      energie_du_jour: `L'énergie de ce jour porte une qualité rare : celle du renouveau silencieux. Les forces invisibles qui soutiennent votre chemin sont particulièrement actives en ce moment.`,
+      conseil: `Accordez-vous des instants de silence pour entendre ce qui murmure en vous. Chaque décision prise depuis votre centre authentique vous rapproche de votre destinée.`,
+      mantra: `Je suis exactement là où je dois être.`
+    }, today);
+  }
+}
+
+function showOracle(name, d, today) {
+  document.getElementById('oLoading').style.display = 'none';
+  document.getElementById('oGreeting').textContent = `Bonjour, ${name} ✦`;
+  document.getElementById('oDate').textContent = fmtDateFr(today);
+
+  const container = document.getElementById('oSections');
+  container.innerHTML = '';
+  [
+    { icon:'🌟', label:'Votre message du jour', text: d.message_du_jour },
+    { icon:'🌙', label:"L'énergie de ce jour",  text: d.energie_du_jour },
+    { icon:'🌿', label:'Conseil du jour',        text: d.conseil },
+  ].forEach(s => {
+    if (!s.text) return;
+    const el = document.createElement('div');
+    el.className = 'oracle-msg-section';
+    el.innerHTML = `<div class="oracle-msg-label">${s.icon}&nbsp;&nbsp;${s.label}</div><p class="oracle-msg-text">${s.text}</p>`;
+    container.appendChild(el);
+  });
+
+  document.getElementById('oMantra').textContent = d.mantra || 'Je fais confiance à mon chemin.';
+  document.getElementById('oResult').style.display = 'block';
+}
+
+function resetOracle() {
+  document.getElementById('oResult').style.display  = 'none';
+  document.getElementById('oracleForm').style.display = 'block';
+}
+</script>
+</body>
+</html>
